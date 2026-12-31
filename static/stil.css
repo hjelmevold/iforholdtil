@@ -70,8 +70,12 @@ nav a:not(.test-link):hover, footer a:hover { text-decoration: underline 2px var
   padding: clamp(40px, 4vw, 60px) 0 clamp(48px, 4vw, 60px);
 }
 .comic { position: relative; width: 100%; aspect-ratio: 3 / 2; }
-.comic-toggle { display: block; width: 100%; }
-.comic img { width: 100%; height: auto; mix-blend-mode: multiply; }
+.comic-toggle { position: relative; display: block; width: 100%; overflow: hidden; }
+.comic-toggle, .comic noscript img { mix-blend-mode: multiply; }
+.comic img { width: 100%; height: auto; }
+.comic-toggle:has(.comic-reel) > img { opacity: 0; }
+.comic-reel { position: absolute; inset: 0; pointer-events: none; }
+.comic-reel img { height: 100%; }
 #signal {
   --progress: 0;
   position: absolute;

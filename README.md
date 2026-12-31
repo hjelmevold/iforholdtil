@@ -1,12 +1,14 @@
 # i.forholdtil.no
 
 En liten språkspalte om «i forhold til», skrevet på bokmål.
-Når siden åpnes, blandes de fem vanlige tegningene. Første tegning teller
-med i runden. Et trykk på SOS-tegningen viser neste vanlige tegning.
+Når siden åpnes, blandes de fem vanlige tegningene. En kort animasjon
+viser trekningen. Bare tegningen som rullen stopper på, teller i runden.
+Et trykk på SOS-tegningen viser neste vanlige tegning uten animasjon.
 Når alle fem er vist, blandes de på nytt uten å gjenta den siste først.
+Animasjonen sløyfes ved redusert bevegelse, datasparing eller treg lasting.
 
-Språkprøven trekker
-ett spørsmål fra hver av fem grupper og blander rekkefølgen. De fem
+Språkprøven trekker ett spørsmål fra hver av fem grupper og blander
+rekkefølgen. De fem
 variantene i hver gruppe har felles svaralternativer og egen fasit.
 «Prøv igjen» gir fem andre spørsmål enn i forrige runde.
 

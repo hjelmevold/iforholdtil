@@ -9,6 +9,43 @@ function shuffle(items) {
   }
 }
 
+function spinOpeningComic(toggle, previews) {
+  if (!previews.length || !toggle.animate || navigator.connection?.saveData ||
+      matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  // Behold det uttrukne bildet i knappen under den midlertidige rullen.
+  const reel = document.createElement("span");
+  reel.className = "comic-reel";
+  reel.setAttribute("aria-hidden", "true");
+  const frames = [toggle.firstElementChild, ...previews];
+  for (const frame of frames) reel.append(frame.cloneNode());
+  const start = `translateY(-${(frames.length - 1) * 100}%)`;
+  reel.style.transform = start;
+  toggle.append(reel);
+
+  // Ikke start et forsinket spinn hvis bildene laster sakte.
+  const deadline = setTimeout(stop, 450);
+  function stop() {
+    clearTimeout(deadline);
+    toggle.removeEventListener("pointerdown", stop);
+    toggle.removeEventListener("click", stop);
+    reel.remove();
+  }
+  toggle.addEventListener("pointerdown", stop);
+  toggle.addEventListener("click", stop);
+  Promise.all([...reel.children].map(image => image.decode())).then(() => {
+    if (!reel.isConnected) return;
+    clearTimeout(deadline);
+    const spin = reel.animate([
+      { transform: start, easing: "cubic-bezier(.25,.56,.62,1)" },
+      { transform: "translateY(1.8%)", offset: .86, easing: "ease-out" },
+      { transform: "translateY(-.4%)", offset: .95 },
+      { transform: "translateY(0)" },
+    ], { duration: 780, fill: "forwards" });
+    spin.onfinish = stop;
+  }, stop);
+}
+
 function setupComic() {
   const comic = document.querySelector(".comic");
   const images = comic.querySelector("#regular-comics").content.children;
@@ -43,6 +80,7 @@ function setupComic() {
 
   showNextComic();
   toggle.hidden = false;
+  spinOpeningComic(toggle, remaining);
   for (const symbol of code) {
     const mark = document.createElement("span");
     if (symbol === "-") mark.className = "dash";
