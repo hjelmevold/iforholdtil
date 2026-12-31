@@ -2,9 +2,185 @@ function pick(items) {
   return items[Math.floor(Math.random() * items.length)];
 }
 
+function shuffle(items) {
+  for (let i = items.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [items[i], items[j]] = [items[j], items[i]];
+  }
+}
+
 function setupComic() {
-  const template = document.querySelector(".comic template");
-  template.replaceWith(pick(template.content.children));
+  const comic = document.querySelector(".comic");
+  const images = comic.querySelector("#regular-comics").content.children;
+  const reward = comic.querySelector("#sos-comic").content.firstElementChild.cloneNode();
+  const toggle = comic.querySelector(".comic-toggle");
+  const signal = comic.querySelector("#signal");
+  const status = comic.querySelector('[role="status"]');
+  const code = signal.dataset.code;
+  const holdMs = 320;
+  const idleMs = 1500;
+  let progress = 0;
+  let press = null;
+  let pressedImage;
+  let closeTimer;
+  let remaining = [];
+  let previous;
+
+  function showNextComic() {
+    if (!remaining.length) {
+      remaining = [...images];
+      shuffle(remaining);
+      // Unngå samme tegning på begge sider av rundeskiftet.
+      const last = remaining.length - 1;
+      if (last > 0 && remaining[last] === previous) {
+        const other = Math.floor(Math.random() * last);
+        [remaining[last], remaining[other]] = [remaining[other], remaining[last]];
+      }
+    }
+    previous = remaining.pop();
+    toggle.replaceChildren(previous.cloneNode());
+  }
+
+  showNextComic();
+  toggle.hidden = false;
+  for (const symbol of code) {
+    const mark = document.createElement("span");
+    if (symbol === "-") mark.className = "dash";
+    signal.append(mark);
+  }
+
+  function cancelPress() {
+    if (!press) return;
+    clearTimeout(press.timer);
+    signal.classList.remove("holding");
+    press = null;
+  }
+
+  function cancelClose() {
+    clearTimeout(closeTimer);
+    signal.classList.remove("fading");
+  }
+
+  function closeAfter(delay) {
+    closeTimer = setTimeout(() => {
+      if (progress === code.length) {
+        if (document.activeElement === signal) toggle.focus({ preventScroll: true });
+      } else if (comic.contains(document.activeElement)) {
+        document.activeElement.blur();
+      }
+      setOpen(false);
+    }, delay);
+  }
+
+  function fadeOut() {
+    progress = 0;
+    signal.classList.add("fading");
+    closeAfter(180);
+  }
+
+  function setOpen(open) {
+    cancelClose();
+    cancelPress();
+    progress = 0;
+    signal.style.removeProperty("--progress");
+    signal.hidden = !open;
+    toggle.setAttribute("aria-expanded", String(open));
+    if (open) {
+      signal.focus({ preventScroll: true });
+      enter(".");
+    } else {
+      status.textContent = "";
+    }
+  }
+
+  function enter(symbol) {
+    if (signal.hidden || progress === code.length) return;
+    cancelClose();
+    if (symbol !== code[progress]) {
+      status.textContent = "Prøv igjen.";
+      fadeOut();
+      return;
+    }
+    progress++;
+    signal.style.setProperty("--progress", progress / code.length);
+    status.textContent = `${progress} av ${code.length}`;
+    if (progress === code.length) {
+      toggle.replaceChildren(reward);
+      status.textContent = `SOS! ${reward.alt}`;
+      closeAfter(550);
+    } else {
+      closeTimer = setTimeout(fadeOut, idleMs);
+    }
+  }
+
+  function begin(id) {
+    if (press || progress === code.length) return;
+    cancelClose();
+    if (!progress) signal.style.removeProperty("--progress");
+    const timer = setTimeout(() => signal.classList.add("holding"), holdMs);
+    press = { id, timer, start: performance.now() };
+  }
+
+  function finish(id) {
+    if (press?.id !== id) return;
+    const duration = performance.now() - press.start;
+    cancelPress();
+    enter(duration >= holdMs ? "-" : ".");
+  }
+
+  function abortPress() {
+    if (!press) return;
+    cancelPress();
+    fadeOut();
+  }
+
+  toggle.addEventListener("pointerdown", () => {
+    pressedImage = toggle.firstElementChild;
+  });
+  toggle.addEventListener("click", event => {
+    // Siste prikk bytter bilde på pointerup, før samme trykk utløser click.
+    if (event.detail && pressedImage !== toggle.firstElementChild) return;
+    if (toggle.firstElementChild === reward) {
+      setOpen(false);
+      showNextComic();
+    } else if (signal.hidden) {
+      setOpen(true);
+    }
+  });
+  document.addEventListener("click", event => {
+    if (!signal.hidden && !comic.contains(event.target)) setOpen(false);
+  });
+  for (const target of [toggle, signal]) {
+    target.addEventListener("pointerdown", event => {
+      if (signal.hidden || !event.isPrimary || event.button !== 0) return;
+      target.setPointerCapture(event.pointerId);
+      begin(event.pointerId);
+    });
+    target.addEventListener("pointerup", event => finish(event.pointerId));
+    target.addEventListener("lostpointercapture", abortPress);
+    target.addEventListener("pointercancel", abortPress);
+    target.addEventListener("contextmenu", event => {
+      if (!signal.hidden) event.preventDefault();
+    });
+  }
+  comic.addEventListener("focusout", () => {
+    if (typeof press?.id === "string") abortPress();
+  });
+  comic.addEventListener("keydown", event => {
+    if (signal.hidden || toggle.firstElementChild === reward) return;
+    if (![" ", "Enter", ".", "-", "Escape"].includes(event.key)) return;
+    event.preventDefault();
+    if (event.repeat) return;
+    if (event.key === "Escape") {
+      setOpen(false);
+      toggle.focus();
+    } else if (event.key === "." || event.key === "-") {
+      if (!press) enter(event.key);
+    } else {
+      begin(event.key);
+    }
+  });
+  comic.addEventListener("keyup", event => finish(event.key));
 }
 
 function setupExamples() {
@@ -42,10 +218,7 @@ function setupQuiz() {
   function startRound() {
     score = 0;
     result.hidden = true;
-    for (let i = questions.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [questions[i], questions[j]] = [questions[j], questions[i]];
-    }
+    shuffle(questions);
     showQuestion(0);
   }
 

@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import { build } from "../src/build.mjs";
-import { comics, examples, questionGroups } from "../src/site-data.mjs";
+import { comics, examples, questionGroups, sosComic } from "../src/site-data.mjs";
 
 async function workspace(t) {
   const root = await mkdtemp(join(tmpdir(), "iforholdtil-"));
@@ -29,12 +29,23 @@ test("Lokal bygging gir én bokmålsside uten indeksering, også på main", asyn
   assert.ok(!html.includes(" * "));
   assert.equal(comics.length, 5);
   assert.equal(new Set(comics.map(comic => comic.src)).size, comics.length);
-  const template = html.match(/<template>(.*?)<\/template>/)[1];
+  const template = html.match(/<template id="regular-comics">(.*?)<\/template>/)[1];
   for (const { src, alt } of comics) {
     assert.ok(alt.trim());
     assert.ok(template.includes(`src="${src}" alt="${alt}"`));
   }
   assert.ok(html.includes(`<noscript><img src="${comics[0].src}"`));
+});
+
+test("SOS-tegningen ligger bare i sin egen mal, utenfor den vanlige trekningen", async t => {
+  const { root, read } = await workspace(t);
+  await build({ root, env: {} });
+  const html = await read("index.html");
+  assert.ok(!comics.some(comic => comic.src === sosComic.src));
+  assert.ok(sosComic.alt.trim());
+  assert.ok(html.includes(`<template id="sos-comic"><img src="${sosComic.src}" alt="${sosComic.alt}"`));
+  assert.equal(html.split(sosComic.src).length, 2);
+  assert.ok(html.includes('id="signal" data-code="...---..." hidden'));
 });
 
 test("Produksjonsadresse, revisjon og robots.txt følger byggemiljøet", async t => {

@@ -6,6 +6,11 @@ export const comics = [
   { src: "blyant.webp", alt: "En korrekturleser peker på arket med rødblyanten og sier «Bare skriv ‘om’!»" },
 ];
 
+export const sosComic = {
+  src: "sos.webp",
+  alt: "Byråkratens hode eksploderer mens alle roper i munnen på hverandre. «Vi må snakke i forhold til budsjettet!» «Tiltak i forhold til støy!» «Klager i forhold til kaffen!»",
+};
+
 // Stjernen markerer hvor uttrykket eller erstatningen skal stå.
 export const examples = [
   {
@@ -182,11 +187,11 @@ export const questionGroups = [
     ],
   },
   {
-    options: ["om", "ingenting", "i forhold til"],
+    options: ["om", "(ingenting)", "i forhold til"],
     variants: [
       {
         text: "Vi må vurdere … forslaget.",
-        answer: "ingenting",
+        answer: "(ingenting)",
         reason: "«Vi må vurdere forslaget.» Verbet tar objektet direkte. Dermed var tre ord enstemmig vedtatt strøket.",
       },
       {
@@ -196,7 +201,7 @@ export const questionGroups = [
       },
       {
         text: "Styret utsatte … avgjørelsen igjen.",
-        answer: "ingenting",
+        answer: "(ingenting)",
         reason: "«Styret utsatte avgjørelsen igjen.» Du utsetter noe uten å sette en preposisjon foran det.",
       },
       {

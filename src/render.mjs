@@ -1,5 +1,5 @@
 import { renderMetadata } from "static-site-builder/metadata";
-import { comics, examples, questionGroups } from "./site-data.mjs";
+import { comics, examples, questionGroups, sosComic } from "./site-data.mjs";
 
 const arrow = `<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>`;
 const cross = `<svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" fill="currentColor"><path d="M5 7Q3 3 8 4L17 13Q26 3 28 5Q29 6 20 16Q30 26 26 27Q25 28 16 19Q6 31 4 27Q3 26 13 16Z"/></svg>`;
@@ -7,7 +7,7 @@ const check = `<svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32
 const bulb = `<svg aria-hidden="true" width="31" height="34" viewBox="0 0 32 36" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1"><path d="M12 26C12 21 7 21 7 15a9 9 0 0 1 18 0c0 6-5 7-5 11l-8 1Zm1 4 7-1m-6 4 4-.5M2 16l2-.5M4 6l2 2m9-6v1m12 4 2-2m-1 10 2-.5"/><path d="m13 15 3 3 3-4m-3 4v7" stroke-width="1.6"/></svg>`;
 
 function renderComic({ src, alt }) {
-  return `<img src="${src}" alt="${alt}" width="1536" height="1024">`;
+  return `<img src="${src}" alt="${alt}" width="1536" height="1024" draggable="false">`;
 }
 
 function renderExample({ word, sentence, reason }, index) {
@@ -85,8 +85,13 @@ export function renderPage(route, lang, { siteUrl, isDevelopment }) {
         <a class="action" href="#eksempler">Finn et bedre ord ${arrow}</a>
       </div>
       <div class="comic">
-        <template>${comics.map(renderComic).join("")}</template>
+        <template id="regular-comics">${comics.map(renderComic).join("")}</template>
+        <template id="sos-comic">${renderComic(sosComic)}</template>
         <noscript>${renderComic(comics[0])}</noscript>
+        <button type="button" class="comic-toggle" aria-expanded="false" aria-controls="signal" hidden></button>
+        <button type="button" id="signal" data-code="...---..." hidden
+          aria-label="Tre korte, tre lange, tre korte. Trykk kort eller hold inne. Du kan også bruke punktum og bindestrek."></button>
+        <span class="sr-only" role="status"></span>
       </div>
     </section>
 

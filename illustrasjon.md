@@ -45,3 +45,22 @@ Our puzzled civil servant at the right of the image with fingers on chin and one
 ```text
 At right a formidable but kind woman copy editor with a high bun of black hair, cat eye glasses and a red cardigan, wry grin, points decisively with a chunky red pencil at one sheet of paper on the desk. Our familiar civil servant at left, in profile, tie hanging down, watches her with an astonished expression. Two characters shown close up. Small ink bottle at far right. One large balloon above them points to the woman only. She says exactly "BARE SKRIV «OM»!" Emphasize the word «OM» in particularly large bold black lettering, underlined red.
 ```
+
+## [SOS](static/sos.webp)
+
+Den sjette tegningen ble laget med det innebygde bildeverktøyet Imagegen
+med [originalen](static/byraakrat.webp) som referanse og konvertert med
+`cwebp -q 90`. Den vises bare når leseren har tastet SOS. Første trykk
+på tegningen er første prikk. Hold i minst 320 millisekunder for en strek.
+
+```text
+Use case: illustration-story. Draw a new, spectacularly funny secret final cartoon for this Norwegian comic series. Use the supplied illustration as reference for the exact civil servant character, same face, bulbous nose, round glasses, black tuft, white rolled sleeves and vermilion tie, and for the exact lively confident mid-century Norwegian newspaper brush and pen style. Same landscape 3:2 composition, 1536 by 1024, printed on clean pure white with black ink, vivid vermilion red accents, faint peach skin, no other colors. Entire compact vignette with a thin white margin, no frame or background.
+
+Punch line: his head is literally exploding from the cacophony of terrible bureaucratic phrasing! Center the one civil servant at his desk, a large expressive close-up. His wild eyes are spinning behind askew round glasses, mouth agape and both hands clamped over ears. The TOP of his head blows straight up like a cartoon kettle lid with the black hair tuft still on it, in a HUGE spectacular jagged red and white starburst eruption of black ink action lines, little stars, puffs of steam, flying office papers and a pencil blasting out of the top of his head. Completely silly and bloodless, like a pop-up toy. No injury or anatomy. Tie flies sideways. Desk line at bottom.
+
+Three loud jagged comic speech balloons from unseen colleagues bombard him from the edges, pointing inward toward his ears, at different angles, like a cacophony. Leave the center top for the exploding head. Large, bold, black, uppercase, legible hand lettering, high contrast white interiors. Rough red underline beneath "I FORHOLD TIL" in each balloon. Use this EXACT Norwegian text, once per bubble, no other text:
+Upper left: "VI MÅ SNAKKE I FORHOLD TIL BUDSJETTET!"
+Upper right: "TILTAK I FORHOLD TIL STØY!"
+Lower left: "KLAGER I FORHOLD TIL KAFFEN!"
+Make the repeated phrase I FORHOLD TIL easy to read in all three bubbles. Fit everything fully in frame, expressive silhouette readable at small size.
+```
