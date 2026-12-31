@@ -56,4 +56,11 @@ for `[ssh.github.com]:443` ved installasjon. Bruk `SITE_SSH_KNOWN_HOSTS` for
 
 Med disse forutsetningene på plass starter `docker compose up --build`
 en lokal forhåndsvisning på `127.0.0.1:8080`. Porten kan endres med
-`SITE_PORT`. Prosjektet har ingen automatisk publisering.
+`SITE_PORT`.
+
+## Publisering
+
+Når du pusher til `main` på GitHub, bygger serveren nettstedet og kjører
+testene og lenkesjekken. Hvis en sjekk feiler, blir den forrige versjonen
+liggende ute. Feltet `build_ref` i [deployment.json](https://i.forholdtil.no/deployment.json)
+viser hvilken Git-revisjon som er publisert.
