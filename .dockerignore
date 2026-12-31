@@ -1,0 +1,15 @@
+**
+!package.json
+!package-lock.json
+!site.config.mjs
+!src/
+!src/**
+!static/
+!static/**
+!scripts/
+!scripts/check-links.mjs
+!test/
+!test/**
+!deployment/
+!deployment/apache/
+!deployment/apache/site.conf
