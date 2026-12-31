@@ -64,3 +64,21 @@ Upper right: "TILTAK I FORHOLD TIL STØY!"
 Lower left: "KLAGER I FORHOLD TIL KAFFEN!"
 Make the repeated phrase I FORHOLD TIL easy to read in all three bubbles. Fit everything fully in frame, expressive silhouette readable at small size.
 ```
+
+## [Delingsbilde](static/deling.jpg)
+
+Det innebygde bildeverktøyet Imagegen brukte [Byråkraten](static/byraakrat.webp)
+som referanse. Bildet er tilpasset 1200 × 630 piksler med hvit marg og lagret
+som JPEG. Open Graph og Twitter bruker samme bilde uavhengig av hvilken
+tegning som trekkes på siden.
+
+```text
+Use case: illustration-story. Create a new wide 1.91:1 landscape social preview for a Norwegian satirical language column, intended for 1200 × 630 px. The supplied image is the reference for the exact recurring character and drawing style. Draw a fresh composition in the same series. Match the confident mid-century Scandinavian newspaper cartoon, variable black brush strokes, dry pen hatching, warm pale peach skin and vermilion red accents on clean white paper.
+
+The left 55% is a striking hand-lettered headline on open white, no speech bubble. The first line is HUGE bold black brush lettering, with a sweeping dry vermilion underline. The next two lines are slightly smaller bold black hand lettering, centered underneath. Render these exact Norwegian words, each line once:
+I FORHOLD TIL
+HVA KAN DU SI
+I STEDET?
+
+On the right, a large close-up of the bewildered bureaucrat with the same messy tuft, long round nose, round black glasses, rolled white sleeves and flying red tie. He peers to the left at the headline, eyebrows raised, lips pursed, as he holds a comically big sharpened vermilion pencil pointing left, its tip right at the end of the red underline, as if he just drew it himself. A few ink motion marks and a small wobbly stack of papers at his elbow. Brief desk line only under the figure. Delightfully expressive, witty, one clean unified composition. Keep all letters and the whole face inside a generous 8% safe margin for cropping. No other words, no watermark, no extra lettering, no border, no gradients.
+```

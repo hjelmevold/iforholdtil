@@ -52,6 +52,13 @@ export function renderPage(route, lang, { siteUrl, isDevelopment }) {
     description: "Hvorfor si «om» når du kan høres ut som et helt departement? Se ti alternativer til «i forhold til», lær når uttrykket passer, og test deg selv.",
     url: siteUrl,
     locale: "nb_NO",
+    image: {
+      url: new URL("/deling.jpg", siteUrl).href,
+      alt: "En forvirret byråkrat streker under «I forhold til» med en rød blyant. Hva kan du si i stedet?",
+      type: "image/jpeg",
+      width: 1200,
+      height: 630,
+    },
   });
   return `<!doctype html>
 <html lang="${lang}">

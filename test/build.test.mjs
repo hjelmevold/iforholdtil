@@ -59,6 +59,25 @@ test("Produksjonsadresse, revisjon og robots.txt følger byggemiljøet", async t
   assert.equal(JSON.parse(await read("deployment.json")).build_ref, "abc123");
 });
 
+test("Open Graph og Twitter bruker samme store delingsbilde fra nettstedet", async t => {
+  const { root, read } = await workspace(t);
+  const env = { SITE_URL: "https://eksempel.test", SITE_DEPLOYMENT_ENV: "production" };
+  await build({ root, env });
+  const html = await read("index.html");
+  const url = "https://eksempel.test/deling.jpg";
+  assert.ok(html.includes(`<meta property="og:image" content="${url}">`));
+  assert.ok(html.includes('<meta property="og:image:type" content="image/jpeg">'));
+  assert.ok(html.includes('<meta property="og:image:width" content="1200">'));
+  assert.ok(html.includes('<meta property="og:image:height" content="630">'));
+  assert.ok(html.includes('<meta name="twitter:card" content="summary_large_image">'));
+  assert.ok(html.includes(`<meta name="twitter:image" content="${url}">`));
+  const alt = html.match(/<meta property="og:image:alt" content="([^"]+)">/)?.[1];
+  assert.ok(alt);
+  assert.ok(html.includes(`<meta name="twitter:image:alt" content="${alt}">`));
+  const image = await readFile(join(root, "html", "deling.jpg"));
+  assert.ok(image.equals(await readFile(new URL("../static/deling.jpg", import.meta.url))));
+});
+
 test("Nytt bygg fjerner gamle filer, mens feil bevarer siste bygg", async t => {
   const { root, read } = await workspace(t);
   const { outputDir } = await build({ root, env: {} });
