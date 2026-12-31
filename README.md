@@ -1,7 +1,13 @@
 # i.forholdtil.no
 
 En liten språkspalte om «i forhold til», skrevet på bokmål.
-Eksemplene og fasiten er tilgjengelige også uten JavaScript.
+Hver gang siden åpnes, trekkes én av fem tegninger. Språkprøven trekker
+ett spørsmål fra hver av fem grupper og blander rekkefølgen. De fem
+variantene i hver gruppe har felles svaralternativer og egen fasit.
+«Prøv igjen» gir fem andre spørsmål enn i forrige runde.
+
+Uten JavaScript vises den første tegningen og det første spørsmålet i
+hver gruppe, med fasit.
 
 ## Bygg lokalt
 

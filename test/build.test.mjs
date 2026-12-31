@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import { build } from "../src/build.mjs";
-import { examples, questions } from "../src/site-data.mjs";
+import { comics, examples, questionGroups } from "../src/site-data.mjs";
 
 async function workspace(t) {
   const root = await mkdtemp(join(tmpdir(), "iforholdtil-"));
@@ -23,8 +23,18 @@ test("Lokal bygging gir én bokmålsside uten indeksering, også på main", asyn
   assert.ok(html.includes('<meta name="robots" content="noindex">'));
   assert.ok(html.includes('<link rel="canonical" href="https://i.forholdtil.no/">'));
   assert.equal(html.match(/class="example"/g).length, examples.length);
-  assert.equal(html.match(/<summary>Vis svar<\/summary>/g).length, questions.length);
+  assert.equal(html.match(/<summary>Vis svar<\/summary>/g).length, questionGroups.length);
+  const groups = [...html.matchAll(/<script type="application\/json">(.+?)<\/script>/g)];
+  assert.deepEqual(groups.map(match => JSON.parse(match[1])), questionGroups.map(group => group.variants));
   assert.ok(!html.includes(" * "));
+  assert.equal(comics.length, 5);
+  assert.equal(new Set(comics.map(comic => comic.src)).size, comics.length);
+  const template = html.match(/<template>(.*?)<\/template>/)[1];
+  for (const { src, alt } of comics) {
+    assert.ok(alt.trim());
+    assert.ok(template.includes(`src="${src}" alt="${alt}"`));
+  }
+  assert.ok(html.includes(`<noscript><img src="${comics[0].src}"`));
 });
 
 test("Produksjonsadresse, revisjon og robots.txt følger byggemiljøet", async t => {
@@ -48,13 +58,25 @@ test("Nytt bygg fjerner gamle filer, mens feil bevarer siste bygg", async t => {
   await assert.rejects(read("eldre.html"), { code: "ENOENT" });
 });
 
-test("Hvert alternativ er unikt, hver oppgave har ett gyldig svar", () => {
+test("Eksemplene har ulike alternativer og ett innsettingspunkt", () => {
   assert.equal(new Set(examples.map(e => e.word)).size, examples.length);
   assert.ok(examples.some(e => !e.word));
   for (const { sentence } of examples) assert.equal(sentence.split("*").length, 2);
-  for (const { answer, options } of questions) {
+});
+
+test("Språkprøven har fem grupper med fem ulike spørsmål og felles svaralternativer", () => {
+  assert.equal(questionGroups.length, 5);
+  const prompts = new Set();
+  for (const { options, variants } of questionGroups) {
+    assert.equal(variants.length, 5);
+    assert.equal(options.length, 3);
     assert.equal(new Set(options).size, options.length);
-    assert.ok(options.includes(answer));
+    for (const { text, answer, reason } of variants) {
+      assert.equal(text.split("…").length, 2);
+      assert.ok(options.includes(answer));
+      assert.ok(reason.trim());
+      prompts.add(text);
+    }
   }
-  assert.ok(questions.some(q => q.answer === "i forhold til"));
+  assert.equal(prompts.size, 25);
 });

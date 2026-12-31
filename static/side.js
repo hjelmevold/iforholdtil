@@ -1,3 +1,12 @@
+function pick(items) {
+  return items[Math.floor(Math.random() * items.length)];
+}
+
+function setupComic() {
+  const template = document.querySelector(".comic template");
+  template.replaceWith(pick(template.content.children));
+}
+
 function setupExamples() {
   const controls = document.querySelector(".controls");
   const position = controls.querySelector(".position");
@@ -30,9 +39,27 @@ function setupQuiz() {
   let current = 0;
   let score = 0;
 
+  function startRound() {
+    score = 0;
+    result.hidden = true;
+    for (let i = questions.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [questions[i], questions[j]] = [questions[j], questions[i]];
+    }
+    showQuestion(0);
+  }
+
   function showQuestion(index) {
     current = index;
     const question = questions[index];
+    const variants = JSON.parse(question.querySelector("script").textContent);
+    const choices = variants.filter(item => item.text !== question.dataset.previous);
+    const variant = pick(choices);
+    question.dataset.previous = variant.text;
+    question.querySelector("h3").textContent = variant.text;
+    question.querySelector(".solution strong").textContent = variant.answer;
+    question.querySelector(".solution span").textContent = variant.reason;
+    question.querySelector(".count").textContent = `Spørsmål ${index + 1} av ${questions.length}`;
     const solution = question.querySelector(".solution");
     solution.hidden = true;
     question.querySelectorAll("button").forEach(button => {
@@ -47,15 +74,15 @@ function setupQuiz() {
     question.hidden = true;
     const answers = question.querySelector(".answers");
     const solution = question.querySelector(".solution");
-    const answer = solution.querySelector("strong").textContent;
+    const answer = solution.querySelector("strong");
     const status = solution.querySelector(".feedback");
     answers.hidden = false;
     question.querySelector("details").replaceWith(solution);
     const buttons = [...answers.querySelectorAll("button")];
-    const correct = buttons.find(button => button.textContent === answer);
 
     for (const button of buttons) {
       button.addEventListener("click", () => {
+        const correct = buttons.find(option => option.textContent === answer.textContent);
         const right = button === correct;
         if (right) score++;
         buttons.forEach(option => { option.disabled = true; });
@@ -72,9 +99,7 @@ function setupQuiz() {
   next.addEventListener("click", () => {
     next.removeAttribute("aria-describedby");
     if (!result.hidden) {
-      score = 0;
-      result.hidden = true;
-      showQuestion(0);
+      startRound();
     } else {
       questions[current].hidden = true;
       if (current === questions.length - 1) {
@@ -93,8 +118,9 @@ function setupQuiz() {
     questions[current].querySelector("h3").focus();
   });
 
-  showQuestion(0);
+  startRound();
 }
 
+setupComic();
 setupExamples();
 setupQuiz();

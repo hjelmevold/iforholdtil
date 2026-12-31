@@ -1,3 +1,11 @@
+export const comics = [
+  { src: "byraakrat.webp", alt: "En forvirret byråkrat bak en papirbunke spør «I forhold til hva?»" },
+  { src: "telefon.webp", alt: "En byråkrat med telefonledningen rundt slipset spør «I forhold til hvem?»" },
+  { src: "skrivemaskin.webp", alt: "«Jeg skal fatte meg i korthet!» sier byråkraten mens papiret velter ut av skrivemaskinen." },
+  { src: "vekt.webp", alt: "Byråkraten veier et eple mot en bunke papirer og spør «Hva sammenligner vi?»" },
+  { src: "blyant.webp", alt: "En korrekturleser peker på arket med rødblyanten og sier «Bare skriv ‘om’!»" },
+];
+
 // Stjernen markerer hvor uttrykket eller erstatningen skal stå.
 export const examples = [
   {
@@ -52,35 +60,155 @@ export const examples = [
   },
 ];
 
-export const questions = [
+export const questionGroups = [
   {
-    text: "Vi har fått tre klager … kaffemaskinen.",
     options: ["i forhold til", "på", "med"],
-    answer: "på",
-    reason: "Vi klager på det som er galt. Her er det kaffemaskinen som får skylden.",
+    variants: [
+      {
+        text: "Vi har fått tre klager … kaffemaskinen.",
+        answer: "på",
+        reason: "Vi klager på det som er galt. Her er det kaffemaskinen som får skylden.",
+      },
+      {
+        text: "Kan du hjelpe meg … reiseregningen?",
+        answer: "med",
+        reason: "Du hjelper noen med en oppgave. Her er oppgaven å forklare hvorfor du tok drosje i 200 meter.",
+      },
+      {
+        text: "Vi venter fortsatt … referatet fra møtet i mars.",
+        answer: "på",
+        reason: "Vi venter på noe eller noen. I dette tilfellet begynner det å haste. Det er snart mars igjen.",
+      },
+      {
+        text: "Vi er så fornøyde … resultatet at vi tar fri.",
+        answer: "med",
+        reason: "Du er fornøyd med det du har fått til. Her ble det til og med en fridag.",
+      },
+      {
+        text: "Garderoben er trang … antallet svømmere.",
+        answer: "i forhold til",
+        reason: "Du vurderer plassen i garderoben opp mot hvor mange som skal skifte der. Det er en sammenligning.",
+      },
+    ],
   },
   {
-    text: "Kan du si litt … hvorfor møtet ble så langt?",
     options: ["om", "til", "i forhold til"],
-    answer: "om",
-    reason: "«Om» peker på temaet. Du får et ekstra kort møte hvis du svarer «Ja».",
+    variants: [
+      {
+        text: "Kan du si litt … hvorfor møtet ble så langt?",
+        answer: "om",
+        reason: "«Om» peker på temaet. Du får et ekstra kort møte hvis du svarer «Ja».",
+      },
+      {
+        text: "Hvem sendte invitasjonen … hele kommunen?",
+        answer: "til",
+        reason: "Vi sender noe til en mottaker. I dette tilfellet var det visst litt for lett å velge «alle».",
+      },
+      {
+        text: "Vi har fått beskjed … å fatte oss i korthet.",
+        answer: "om",
+        reason: "Vi får beskjed om å gjøre noe. Punktum.",
+      },
+      {
+        text: "Har vi råd … en ny hullmaskin?",
+        answer: "til",
+        reason: "Det heter «å ha råd til noe». Spørsmålet er om det er penger igjen etter budsjettseminaret.",
+      },
+      {
+        text: "Batteriet har stor kapasitet … vekten.",
+        answer: "i forhold til",
+        reason: "Her vurderer vi hvor mye energi batteriet lagrer, sett opp mot hvor mye det veier.",
+      },
+    ],
   },
   {
-    text: "Lønna er lav … ansvaret.",
     options: ["enn", "overfor", "i forhold til"],
-    answer: "i forhold til",
-    reason: "Her veier vi lønna opp mot ansvaret. «I forhold til» gjør akkurat den jobben vi trenger.",
+    variants: [
+      {
+        text: "Lønna er lav … ansvaret.",
+        answer: "i forhold til",
+        reason: "Her veier vi lønna opp mot ansvaret. «I forhold til» gjør akkurat den jobben vi trenger.",
+      },
+      {
+        text: "Pausen varte lenger … foredraget.",
+        answer: "enn",
+        reason: "«Lenger» er en komparativ. Bruk «enn» for å vise hva du sammenligner pausen med.",
+      },
+      {
+        text: "Vi må beklage feilen … kundene.",
+        answer: "overfor",
+        reason: "«Overfor» viser hvem vi skylder en unnskyldning. Det hjelper lite å beklage på et internt møte.",
+      },
+      {
+        text: "Vi brukte mindre penger … vi hadde satt av.",
+        answer: "enn",
+        reason: "«Mindre» innleder sammenligningen. «Enn» knytter beløpet vi brukte, til beløpet vi hadde planlagt å bruke.",
+      },
+      {
+        text: "Hunden har et stort hode … resten av kroppen.",
+        answer: "i forhold til",
+        reason: "Du beskriver proporsjonene til hunden. Hodet kan se stort ut selv om hele hunden får plass i en veske.",
+      },
+    ],
   },
   {
-    text: "Hva blir konsekvensene … de ansatte?",
     options: ["for", "mot", "i forhold til"],
-    answer: "for",
-    reason: "«For» viser hvem som blir berørt av det som skjer.",
+    variants: [
+      {
+        text: "Hva blir konsekvensene … de ansatte?",
+        answer: "for",
+        reason: "«For» viser hvem som blir berørt av det som skjer.",
+      },
+      {
+        text: "Vi trenger en vaksine … lange møter.",
+        answer: "mot",
+        reason: "En vaksine skal beskytte oss mot noe. Inntil videre får vi prøve med en tydelig saksliste.",
+      },
+      {
+        text: "Hvem har ansvaret … å låse døra?",
+        answer: "for",
+        reason: "Man har ansvar for å gjøre noe. Det er fint om minst én person vet hvem det er.",
+      },
+      {
+        text: "Flertallet stemte … forslaget, så det falt.",
+        answer: "mot",
+        reason: "«Mot» viser at flertallet sa nei. Hadde de stemt for, ville forslaget gått gjennom.",
+      },
+      {
+        text: "Gebyret er høyt … beløpet vi skal betale.",
+        answer: "i forhold til",
+        reason: "Vi sammenligner to beløp. Et gebyr på ti kroner er mye når selve billetten koster fem.",
+      },
+    ],
   },
   {
-    text: "Vi må vurdere … forslaget.",
     options: ["om", "ingenting", "i forhold til"],
-    answer: "ingenting",
-    reason: "«Vi må vurdere forslaget.» Verbet tar objektet direkte. Dermed var tre ord enstemmig vedtatt strøket.",
+    variants: [
+      {
+        text: "Vi må vurdere … forslaget.",
+        answer: "ingenting",
+        reason: "«Vi må vurdere forslaget.» Verbet tar objektet direkte. Dermed var tre ord enstemmig vedtatt strøket.",
+      },
+      {
+        text: "Ingen vet … heisen virker.",
+        answer: "om",
+        reason: "«Om» innleder et indirekte ja-eller-nei-spørsmål. Virker heisen? Ingen vet.",
+      },
+      {
+        text: "Styret utsatte … avgjørelsen igjen.",
+        answer: "ingenting",
+        reason: "«Styret utsatte avgjørelsen igjen.» Du utsetter noe uten å sette en preposisjon foran det.",
+      },
+      {
+        text: "Vi ble enige … å skrive kortere referater.",
+        answer: "om",
+        reason: "Vi blir enige om noe. Hva ble vi enige om? Å skrive kortere referater.",
+      },
+      {
+        text: "Gevinsten var liten … innsatsen.",
+        answer: "i forhold til",
+        reason: "Vi veier det vi fikk igjen, opp mot arbeidet vi la ned. Tre ukers arbeid sparte oss for fem minutter.",
+      },
+    ],
   },
 ];

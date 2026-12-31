@@ -68,7 +68,8 @@ nav a:not(.test-link):hover, footer a:hover { text-decoration: underline 2px var
   align-items: center;
   padding: clamp(40px, 4vw, 60px) 0;
 }
-.hero img { width: 100%; height: auto; mix-blend-mode: multiply; }
+.comic { width: 100%; aspect-ratio: 3 / 2; }
+.comic img { width: 100%; height: auto; mix-blend-mode: multiply; }
 h1, h2, h3, blockquote { font-family: var(--serif); line-height: 1.08; }
 h1 {
   font-size: min(10vw, 132px);
@@ -207,7 +208,7 @@ footer svg { transform: rotate(-90deg); }
   .hero { display: flex; flex-direction: column; text-align: center; gap: 35px; padding: 36px 0 32px; }
   h1 { font-size: min(18.5vw, 99px); margin-inline: auto; }
   .hero p { margin-inline: auto; font-size: clamp(18px, 4.8vw, 22px); }
-  .hero img { width: min(92%, 365px); }
+  .comic { width: min(92%, 365px); }
   main > section + section { padding: 33px 0 42px; }
   .section-head { display: contents; }
   .examples { display: flex; flex-direction: column; }
